@@ -40,7 +40,7 @@ class Money(object):
     def __init__(self, amount="0", currency=None):
         try:
             self._amount = decimal.Decimal(amount)
-        except decimal.InvalidOperation:
+        except (decimal.InvalidOperation, TypeError):
             # RADAR: Python2
             money.six.raise_from(ValueError("amount value could not be "
                 "converted to Decimal(): '{}'".format(amount)), None)
