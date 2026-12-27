@@ -68,6 +68,8 @@ class InstantiationMixin(object):
     def test_invalid_amount(self):
         with self.assertRaises(ValueError):
             self.MoneyClass('twenty', 'XXX')
+        with self.assertRaises(ValueError):
+            self.MoneyClass(None, 'XXX')
 
 
 class ClassMixin(object):
